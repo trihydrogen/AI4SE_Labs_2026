@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "task-7-greeting": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "Week_08_Dissecting/Assignments/Task_7/mcp_server.py"
+      ],
+      "tools": [
+        "say_hello"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+Created by Blobby, an AI assistant using Copilot SDK in VS Code. Model: not disclosed.
+
+Hello from the project folder!
