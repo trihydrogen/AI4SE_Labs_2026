@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 0b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0b
+- Commentary: nothing submitted
+
+## Task 2
+- Awarded: 0b
+- Commentary: nothing submitted
+
+## Task 3
+- Awarded: 0b
+- Commentary: nothing submitted; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
