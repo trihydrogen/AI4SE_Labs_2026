@@ -1,0 +1,102 @@
+{
+  "task": "Week_09_LargeRepository/Assignments/Task_5",
+  "savedAt": "2026-12-13T19:23:52.154Z",
+  "ratings": [
+    {
+      "question": 1,
+      "setup": "agents",
+      "score": 9,
+      "explanation": "seems very similar to reference solution, only the context is obtained differently"
+    },
+    {
+      "question": 1,
+      "setup": "agents-grep",
+      "score": 6,
+      "explanation": "addresses the root issue, but the provided solution is not detailed enough"
+    },
+    {
+      "question": 1,
+      "setup": "basic",
+      "score": 10,
+      "explanation": "matches the second part of reference solution"
+    },
+    {
+      "question": 1,
+      "setup": "rude",
+      "score": 2,
+      "explanation": "does not seem like it added anything actually relevant, looks like hallucinations"
+    },
+    {
+      "question": 2,
+      "setup": "agents",
+      "score": 8,
+      "explanation": "looks better then first answer, still little unspecific"
+    },
+    {
+      "question": 2,
+      "setup": "agents-grep",
+      "score": 5,
+      "explanation": "not sure, seems pretty unspecific"
+    },
+    {
+      "question": 2,
+      "setup": "basic",
+      "score": 6,
+      "explanation": "idea seems right, but too vague"
+    },
+    {
+      "question": 2,
+      "setup": "rude",
+      "score": 4,
+      "explanation": "very specific, but the SQL seems like overengineering?"
+    },
+    {
+      "question": 3,
+      "setup": "agents",
+      "score": 9,
+      "explanation": "matches solution from task1, even addresses the table style issue"
+    },
+    {
+      "question": 3,
+      "setup": "agents-grep",
+      "score": 10,
+      "explanation": "same idea as previous answers, but very detailed and addresses the table style issue. unnecessary analogy in the beginning."
+    },
+    {
+      "question": 3,
+      "setup": "basic",
+      "score": 8,
+      "explanation": "if it works, seems like a good solution (possibly better than reference)"
+    },
+    {
+      "question": 3,
+      "setup": "rude",
+      "score": 8,
+      "explanation": "provides additional more generic details"
+    },
+    {
+      "question": 4,
+      "setup": "agents",
+      "score": 3,
+      "explanation": "generic answer, seems marginally better than in task 1"
+    },
+    {
+      "question": 4,
+      "setup": "agents-grep",
+      "score": 10,
+      "explanation": "spot on. using grep probably forced the agent to actually look inside dragonrider instead of relying on general knowledge"
+    },
+    {
+      "question": 4,
+      "setup": "basic",
+      "score": 2,
+      "explanation": "generic answer, does not solve the issue"
+    },
+    {
+      "question": 4,
+      "setup": "rude",
+      "score": 3,
+      "explanation": "the point with different db may be valid, but still not a good answer and probably focuses on something thats not an issue"
+    }
+  ]
+}
