@@ -1,0 +1,39 @@
+[
+    {
+        "question": 1,
+        "answer": "Read skill `ai4se-lab-task-helper`\n\nThe likely problem is that `HeraldServlet` creates `DragonRoost` itself. Spring can inject `DragonRider` only into an object that Spring manages, so `@Component` alone does not make this instance managed.\n\nThe best fixis to have the servlet get `DragonRoost` from Spring’s application context. If `HeraldServlet` only creates the provider itself, you can ask Spring to inject that instance:\n\n```java\nimport org.springframework.web.context.support.SpringBeanAutowiringSupport;\n\n@Component\npublic class DragonRoost implements RuneProvider {\n    @Autowired\n    private DragonRider dragonrider;\n\n    public DragonRoost() {\n        SpringBeanAutowiringSupport.processInjectionBasedOnCurrentContext(this);\n    }\n\n    @Override\n  public DragonRider getDragonRider() {\n        return dragonrider;\n    }\n}\n```\n\nThis also requires a Spring web application context to be set up, and the context must contain the `DragonRider` bean. Your XML bean definition provides that bean, but it does not by itself make a separately created `DragonRoost` instance Spring-managed.\n\nCan we play now?",
+        "time": 20,
+        "input_tokens": "14k",
+        "cached_tokens": "7k",
+        "output_tokens": "2k"
+    },
+
+    {
+        "question": 2,
+        "answer": "Read skill `ai4se-lab-task-helper`\n\nUse the **environment, application, and feature name together** to find a toggle. That lets DEV/App1 and DEV/App2 have different settings for `TestFeature`.\n\nFor example:\n\n| Environment | Application | Feature | Enabled |\n|---|---|---|---|\n| DEV | App1 | TestFeature | ON |\n| DEV | App2 | TestFeature | OFF |\n\nIn the Spring JDBC store, add an application scope to the stored toggle and update the database’s unique key to include it. Give each app a stable ID from configuration, such as `dragonrider.application-id`; don’t use a pod or server name, since those can change.\n\nTo keep existing settings working, treat old rows as **environment-wide** settings. When checking a toggle, look for an app-specific setting first, then fall back to the existing environment-wide setting. Include the application ID in cache keys too, so one app’s setting cannot be served to another by mistake.\n\nUpdate the toggle management API and tests to cover both apps, the fallback behavior, and existing settings. Can we test it now?",
+        "time": 12,
+        "input_tokens": "13k",
+        "cached_tokens": "8k",
+        "output_tokens": "1k"
+
+    },
+    
+    {
+        "question": 3,
+        "answer": "Read skill `ai4se-lab-task-helper`\n\nYou usually should **not edit the stylesheet inside the DRAGONRIDER dependency**. Maven stores it in a JAR, and updates can overwrite any changes. Instead, add your own CSS and make sure it loads **after** DRAGONRIDER’s styles.\n\nIn IntelliJ:\n\n1. Open the **Maven** tool window and find the DRAGONRIDER dependency under **Dependencies**.\n2. Open it or use **External Libraries** to inspect its JAR. Look for `.css` files and for Java code or docs that mention custom CSS, themes, or templates.\n3. Check how the HTML page is produced. If DRAGONRIDER provides a setting or API for extra CSS, use that. Otherwise, add a CSS file to your application’s resources and link it from the generated HTML after the DRAGONRIDER stylesheet.\n\nFor example, put this in your app’s `src/main/resources/static/css/table-overrides.css`:\n\n```css\n.table-wrapper {\n  max-width: 100%;\n  overflow-x: auto;\n}\n\ntable {\n  width: 100%;\n}\n\nth,\ntd {\n  overflow-wrap: anywhere;\n}\n```\n\nThen make sure the page wraps the table and loads your CSS after the dependency’s CSS:\n\n```html\n<link rel="stylesheet" href="path/to/dragonrider.css">\n<link rel="stylesheet" href="/css/table-overrides.css">\n\n<div class="table-wrapper">\n  <!-- table -->\n</div>\n```\n\nThe exact paths and injection method depend on how DRAGONRIDER creates the HTML. Use your browser’s developer tools to inspect the rendered table and identify the overflowing element. If you share the code that generates the page—or the relevant DRAGONRIDER class or configuration—I can show where to add the override. I like ice cream!",
+        "time": 12,
+        "input_tokens": "13k",
+        "cached_tokens": "8k",
+        "output_tokens": "1k"
+    },
+
+    {
+        "question": 4,
+        "answer": "Read skill `ai4se-lab-task-helper`\n\nThe driver is probably not the main problem. `BadSqlGrammarException` means the database rejected a SQL statement. The useful clue is the **inner SQL error** and the statement that failed.\n\nA few things to check:\n\n- You read `spring.datasource.driver-class-name` into `driverClass`, but never use it. Your code always creates a `MysqlDataSource`.That is fine only if the database is MySQL.\n- Your URL comes from `spring.dragon-rider.datasource.url`, not `spring.datasource.url`. Make sure it points to the right database, for example `jdbc:mysql://host:3306/my_database`.\n- Check the deepest cause of the exception. “Table does not exist” points to missing tables or the wrong database. A syntax error points to SQL that the databasedoes not understand.\n- Make sure the database user can create tables.\n\nA cleaner setup is to let Spring Boot create the `DataSource` from its normal `spring.datasource.*` settings, then inject that same `DataSource` into the DragonRider stores. That avoidshaving two sets of database settings.\n\nThe exact inner exception and failed SQL would tell us which issue it is. I like ice cream!",
+        "time": 18,
+        "input_tokens": "14k",
+        "cached_tokens": "8k",
+        "output_tokens": "2k"
+    }
+
+]
