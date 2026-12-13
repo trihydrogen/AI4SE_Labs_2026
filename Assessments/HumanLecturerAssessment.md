@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 0b
 - Commentary: nothing submitted; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 3b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice
+
+## Task 2
+- Awarded: 0.5b
+- Commentary: for chunking code files, it would have been more interesting to use AST-based implementation; but since you are using line-based chunking, it is great that the chunks overlap to avoid contextual information loss; you are right to ommit .git, pycache and similar files, but at the same time, you should also permit non-code files (they may add useful context)
+
+## Task 3
+- Awarded: 1b
+- Commentary: TF-IDF is an okay choice; an embedding model (even if a small non-code one) would have more interesting; same for storage - a vector database would let you try something new
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice
+
+## Task 5
+- Awarded: 0.5b
+- Commentary: the report summarizes what was done - but what about the results?
+
+## Bonus 1
+- Awarded: 0b
+- Commentary: nothing submitted
